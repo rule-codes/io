@@ -13,8 +13,6 @@ let package = Package(
     ],
     products: [
         .library(name: "IO", targets: ["IO"]),
-
-        .library(name: "IO Foundation Integration", targets: ["IO Foundation Integration"]),
         .library(name: "IO Test Support", targets: ["IO Test Support"]),
     ],
     dependencies: [],
@@ -25,13 +23,6 @@ let package = Package(
             path: "Sources/IO"
         ),
 
-        .target(
-            name: "IO Foundation Integration",
-            dependencies: [
-                .target(name: "IO")
-            ],
-            path: "Sources/IO Foundation Integration"
-        ),
         .target(
             name: "IO Test Support",
             dependencies: [

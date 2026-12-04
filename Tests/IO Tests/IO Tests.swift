@@ -2,7 +2,7 @@ import IO_Test_Support
 import Testing
 
 @Suite
-private struct `Test` {
+private struct `IO Tests` {
     @Suite struct `Unit` {}
     @Suite struct `Edge Case` {}
     @Suite struct `Integration` {}
@@ -19,7 +19,7 @@ private struct TaggedCapabilities<Tag>: Sendable {
 
 private enum Client {}
 
-extension Test.Unit {
+extension `IO Tests`.Unit {
 
     @Test
     func `IO bundles capabilities and runner`() {
@@ -45,7 +45,7 @@ extension Test.Unit {
     }
 }
 
-extension Test.`Edge Case` {
+extension `IO Tests`.`Edge Case` {
 
     @Test
     func `IO is generic over arbitrary Sendable capability types`() {
