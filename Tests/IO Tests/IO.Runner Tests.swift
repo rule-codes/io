@@ -43,7 +43,7 @@ extension `Runner Tests`.Unit {
             }
         )
 
-        unsafe (_ = runner.executor())
+        _ = unsafe runner.executor()
         await runner.shutdown()
         await #expect(counter.value == 1)
     }
