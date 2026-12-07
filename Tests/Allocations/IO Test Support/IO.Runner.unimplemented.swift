@@ -7,7 +7,7 @@
         @Test
         func `IO.Runner.unimplemented`() {
             Self.record("IO.Runner.unimplemented", expected: 0) {
-                Benchmark.consume(IO.Runner.unimplemented)
+                Benchmark.consume(IO<Int>.Runner.unimplemented)
             }
         }
 
