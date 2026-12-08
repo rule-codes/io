@@ -15,11 +15,15 @@ let package = Package(
         .library(name: "IO", targets: ["IO"]),
         .library(name: "IO Test Support", targets: ["IO Test Support"]),
     ],
-    dependencies: [],
+    dependencies: [
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main")
+    ],
     targets: [
         .target(
             name: "IO",
-            dependencies: [],
+            dependencies: [
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions")
+            ],
             path: "Sources/IO"
         ),
 

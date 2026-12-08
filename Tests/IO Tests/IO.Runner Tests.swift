@@ -17,34 +17,42 @@ extension Counter {
     func increment() { value += 1 }
 }
 
-private final class SimpleExecutor: SerialExecutor, @unchecked Sendable {
+private actor Backend {
+    var lent: Int = 0
 }
 
-extension SimpleExecutor {
-    static let shared = SimpleExecutor()
-    func enqueue(_ job: consuming ExecutorJob) {}
-    func asUnownedSerialExecutor() -> UnownedSerialExecutor {
-        unsafe UnownedSerialExecutor(ordinary: self)
-    }
+extension Backend {
+    func lend() { lent += 1 }
 }
 
 extension `Runner Tests`.Unit {
 
     @Test
-    func `Runner stores executor and shutdown closures`() async {
+    func `Runner stores the backend actor and the shutdown closure`() async {
         let counter = Counter()
+        let backend = Backend()
 
-        let runner = unsafe IO<Int>.Runner(
-            executor: {
-                unsafe UnownedSerialExecutor(ordinary: SimpleExecutor.shared)
-            },
+        let runner = IO<Int>.Runner(
+            actor: backend,
             shutdown: {
                 await counter.increment()
             }
         )
 
-        _ = unsafe runner.executor()
+        #expect(runner.actor === backend)
         await runner.shutdown()
         await #expect(counter.value == 1)
+    }
+
+    @Test
+    func `run lends the backend actor to the body`() async {
+        let backend = Backend()
+        let io = IO<Int>(capabilities: 0, runner: IO<Int>.Runner(actor: backend, shutdown: {}))
+
+        let isolatedToBackend = await io.run { (actor: isolated any Actor) -> Bool in
+            actor === backend
+        }
+
+        #expect(isolatedToBackend)
     }
 }

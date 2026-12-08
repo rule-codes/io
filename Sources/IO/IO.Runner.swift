@@ -1,18 +1,17 @@
 #if !hasFeature(Embedded)
     extension IO {
 
-        @safe
         public struct Runner: Sendable {
 
-            public let executor: @Sendable () -> UnownedSerialExecutor
+            public let actor: any Actor
 
             public let shutdown: @Sendable () async -> Void
 
             public init(
-                executor: @Sendable @escaping () -> UnownedSerialExecutor,
+                actor: any Actor,
                 shutdown: @Sendable @escaping () async -> Void
             ) {
-                unsafe self.executor = executor
+                self.actor = actor
                 self.shutdown = shutdown
             }
         }

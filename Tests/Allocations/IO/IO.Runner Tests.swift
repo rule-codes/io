@@ -5,18 +5,21 @@
 
     extension Allocations {
         @Test
-        func `IO.Runner.init(executor:shutdown:)`() {
-            Self.record("IO.Runner.init(executor:shutdown:)", expected: 0) {
-                Benchmark.consume(IO<Int>.Runner(executor: { MainActor.sharedUnownedExecutor }, shutdown: {}))
+        func `IO.Runner.init(actor:shutdown:)`() {
+            let actor = Backend()
+            Self.record("IO.Runner.init(actor:shutdown:)", expected: 0) {
+                Benchmark.consume(IO<Int>.Runner(actor: actor, shutdown: {}))
             }
         }
 
         @Test
         func `IO.init(capabilities:runner:)`() {
-            let runner = IO<Int>.Runner(executor: { MainActor.sharedUnownedExecutor }, shutdown: {})
+            let runner = IO<Int>.Runner(actor: Backend(), shutdown: {})
             Self.record("IO.init(capabilities:runner:)", expected: 0) {
                 Benchmark.consume(IO<Int>(capabilities: 1, runner: runner))
             }
         }
     }
+
+    private actor Backend {}
 #endif
