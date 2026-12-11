@@ -56,3 +56,44 @@ extension `Runner Tests`.Unit {
         #expect(isolatedToBackend)
     }
 }
+
+extension `Runner Tests`.Unit {
+
+    @Test
+    func `IO never shuts its runner down itself`() async {
+        let counter = Counter()
+        let backend = Backend()
+        let io = IO<@Sendable () async -> Int>(
+            capabilities: { 7 },
+            runner: IO<@Sendable () async -> Int>.Runner(actor: backend, shutdown: { await counter.increment() })
+        )
+
+        #expect(await io.capabilities() == 7)
+        #expect(await io.run { (_: isolated any Actor) in 1 } == 1)
+        await #expect(counter.value == 0)
+    }
+
+    #if os(macOS) || os(Linux) || os(Windows)
+        @Test
+        func `The unimplemented runner traps when it is shut down`() async {
+            await #expect(processExitsWith: .failure) {
+                await IO<Int>.Runner.unimplemented.shutdown()
+            }
+        }
+
+        @Test
+        func `The unimplemented runner traps when its actor is used`() async {
+            await #expect(processExitsWith: .failure) {
+                let io = IO<Int>(capabilities: 0, runner: .unimplemented)
+                _ = await io.run { (_: isolated any Actor) in 0 }
+            }
+        }
+
+        @Test
+        func `The one-argument initializer installs the unimplemented runner`() async {
+            await #expect(processExitsWith: .failure) {
+                await IO<Int>(capabilities: 0).runner.shutdown()
+            }
+        }
+    #endif
+}
