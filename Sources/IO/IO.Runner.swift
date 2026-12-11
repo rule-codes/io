@@ -1,7 +1,7 @@
 #if !hasFeature(Embedded)
     extension IO {
 
-        public struct Runner: Sendable {
+        @frozen public struct Runner: Sendable {
 
             public let actor: any Actor
 
