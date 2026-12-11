@@ -1,4 +1,5 @@
-@frozen public struct IO<Capabilities: Sendable>: Sendable {
+// UNFROZEN: its stored fields differ per platform and are still being designed
+public struct IO<Capabilities: Sendable>: Sendable {
 
     public let capabilities: Capabilities
 

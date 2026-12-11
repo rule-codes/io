@@ -1,7 +1,8 @@
 #if !hasFeature(Embedded)
     extension IO {
 
-        @frozen public struct Runner: Sendable {
+        // UNFROZEN: a runtime handle that will grow with what a runner controls
+        public struct Runner: Sendable {
 
             public let actor: any Actor
 
