@@ -19,6 +19,22 @@
                 Benchmark.consume(IO<Int>(capabilities: 1, runner: runner))
             }
         }
+
+        @Test
+        func `IO.unownedExecutor`() {
+            let io = IO<Int>(capabilities: 1, runner: IO<Int>.Runner(actor: Backend(), shutdown: {}))
+            Self.record("IO.unownedExecutor", expected: 0) {
+                Benchmark.consume(io.unownedExecutor)
+            }
+        }
+
+        @Test
+        func `IO.run(_:)`() async {
+            let io = IO<Int>(capabilities: 1, runner: IO<Int>.Runner(actor: Backend(), shutdown: {}))
+            await Self.record("IO.run(_:)", expected: 2) {
+                Benchmark.consume(await io.run { _ in 1 })
+            }
+        }
     }
 
     private actor Backend {}
