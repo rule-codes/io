@@ -1,6 +1,6 @@
 # io
 
-Use this package when a domain package (files, sockets, servers, raw descriptors) needs one value that carries its I/O operations as a struct of @Sendable closures, together with the executor that work runs on, so that callers can swap in a live or fake implementation.
+Use this package when a domain package (files, sockets, servers, raw descriptors) needs one value that carries its I/O operations as a struct of @Sendable closures, together with the runner that holds the actor its work runs on and its shutdown, so that callers can swap in a live or fake implementation.
 
 Class: atom.
 
