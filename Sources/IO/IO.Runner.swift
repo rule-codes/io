@@ -9,7 +9,7 @@
             public let shutdown: @Sendable () async -> Void
 
             public init(
-                actor: any Actor,
+                actor: some Actor,
                 shutdown: @Sendable @escaping () async -> Void
             ) {
                 self.actor = actor
