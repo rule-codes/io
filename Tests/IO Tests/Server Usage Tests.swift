@@ -78,7 +78,7 @@ private func fake(
 
 extension Server.Test.Integration {
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `server lifecycle: bind → listen → accept → close`() async throws {
         let recorder = Recorder()
         let peer = Server.Address(host: "client.example", port: 54321)

@@ -28,7 +28,7 @@ extension `IO Tests`.Unit {
         #expect(io.capabilities.tag == 42)
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `IO is Sendable across task boundaries when capabilities are Sendable`() async {
         let io = IO<TrivialCapabilities>(
             capabilities: TrivialCapabilities(tag: 1),

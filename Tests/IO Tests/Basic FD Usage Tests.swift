@@ -73,7 +73,7 @@ private func fake(recorder: Recorder) -> IO<BasicFD.Capabilities> {
 
 extension BasicFD.Test.Integration {
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Each capability call reaches its closure once, in the order the caller makes it`() async throws {
         let recorder = Recorder()
         let io = fake(recorder: recorder)
@@ -94,7 +94,7 @@ extension BasicFD.Test.Integration {
         )
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `A capability closure's typed error reaches the caller unchanged`() async {
         let caps = BasicFD.Capabilities(
             read: { _, _ throws(BasicFD.Error) in throw .wouldBlock },

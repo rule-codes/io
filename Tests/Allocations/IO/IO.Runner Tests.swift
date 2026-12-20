@@ -28,7 +28,7 @@
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `IO.run(_:)`() async {
             let io = IO<Int>(capabilities: 1, runner: IO<Int>.Runner(actor: Backend(), shutdown: {}))
             await Self.record("IO.run(_:)", expected: 2) {
