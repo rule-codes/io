@@ -14,7 +14,7 @@
     extension IO {
 
         public init(capabilities: Capabilities) {
-            self.init(capabilities: capabilities, runner: .unimplemented)
+            self.init(capabilities: capabilities, runner: IO.Runner.unimplemented)
         }
     }
 
