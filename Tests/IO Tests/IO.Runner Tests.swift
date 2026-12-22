@@ -25,7 +25,36 @@ extension Backend {
     func lend() { lent += 1 }
 }
 
+private actor Service {
+    private let io: IO<Backend>
+
+    init(io: IO<Backend>) {
+        self.io = io
+    }
+
+    nonisolated var unownedExecutor: UnownedSerialExecutor {
+        unsafe io.unownedExecutor
+    }
+}
+
+extension Service {
+    func lendOnBackend() -> Int {
+        io.capabilities.assumeIsolated { backend in
+            backend.lend()
+            return backend.lent
+        }
+    }
+}
+
 extension `Runner Tests`.Unit {
+
+    @Test(.timeLimit(.minutes(1)))
+    func `An actor given the unowned executor of IO runs on the backend`() async {
+        let backend = Backend()
+        let io = IO<Backend>(capabilities: backend, runner: IO<Backend>.Runner(actor: backend, shutdown: {}))
+
+        #expect(await Service(io: io).lendOnBackend() == 1)
+    }
 
     @Test(.timeLimit(.minutes(1)))
     func `Runner stores the backend actor and the shutdown closure`() async {
