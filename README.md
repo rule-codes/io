@@ -12,6 +12,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "IO", package: "io")`
 - `.product(name: "IO Test Support", package: "io")`
 
+Module `IO` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
 ## Products
 
 - `IO` (library)
