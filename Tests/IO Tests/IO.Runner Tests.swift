@@ -17,13 +17,7 @@ extension Counter {
     func increment() { value += 1 }
 }
 
-private actor Backend {
-    var lent: Int = 0
-}
-
-extension Backend {
-    func lend() { lent += 1 }
-}
+private actor Backend {}
 
 private actor Service {
     private let io: IO<Backend>
@@ -38,11 +32,8 @@ private actor Service {
 }
 
 extension Service {
-    func lendOnBackend() -> Int {
-        io.capabilities.assumeIsolated { backend in
-            backend.lend()
-            return backend.lent
-        }
+    func requireBackend() {
+        io.capabilities.preconditionIsolated()
     }
 }
 
@@ -53,7 +44,7 @@ extension `Runner Tests`.Unit {
         let backend = Backend()
         let io = IO<Backend>(capabilities: backend, runner: IO<Backend>.Runner(actor: backend, shutdown: {}))
 
-        #expect(await Service(io: io).lendOnBackend() == 1)
+        await Service(io: io).requireBackend()
     }
 
     @Test(.timeLimit(.minutes(1)))
