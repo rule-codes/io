@@ -1,4 +1,5 @@
 import IO_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 private enum File {}
@@ -96,7 +97,7 @@ private func fake(recorder: Recorder) -> IO<File.Capabilities> {
 
 extension File.Test.Integration {
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `full read lifecycle: open → read → close`() async throws {
         let recorder = Recorder()
         let io = fake(recorder: recorder)
@@ -117,7 +118,7 @@ extension File.Test.Integration {
         )
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `path-based ops are first-class — no fd involved`() async throws {
         let recorder = Recorder()
         let io = fake(recorder: recorder)

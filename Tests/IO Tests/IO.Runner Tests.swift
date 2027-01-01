@@ -1,4 +1,5 @@
 import IO_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite
@@ -39,7 +40,7 @@ extension Service {
 
 extension `Runner Tests`.Unit {
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `An actor given the unowned executor of IO runs on the backend`() async {
         let backend = Backend()
         let io = IO<Backend>(capabilities: backend, runner: IO<Backend>.Runner(actor: backend, shutdown: {}))
@@ -47,7 +48,7 @@ extension `Runner Tests`.Unit {
         await Service(io: io).requireBackend()
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `Runner stores the backend actor and the shutdown closure`() async {
         let counter = Counter()
         let backend = Backend()
@@ -64,7 +65,7 @@ extension `Runner Tests`.Unit {
         await #expect(counter.value == 1)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `run lends the backend actor to the body`() async {
         let backend = Backend()
         let io = IO<Int>(capabilities: 0, runner: IO<Int>.Runner(actor: backend, shutdown: {}))
@@ -79,7 +80,7 @@ extension `Runner Tests`.Unit {
 
 extension `Runner Tests`.Unit {
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `IO never shuts its runner down itself`() async {
         let counter = Counter()
         let backend = Backend()
@@ -94,14 +95,14 @@ extension `Runner Tests`.Unit {
     }
 
     #if os(macOS) || os(Linux) || os(Windows)
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `The unimplemented runner traps when it is shut down`() async {
             await #expect(processExitsWith: .failure) {
                 await IO<Int>.Runner.unimplemented.shutdown()
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `The unimplemented runner traps when its actor is used`() async {
             await #expect(processExitsWith: .failure) {
                 let io = IO<Int>(capabilities: 0, runner: .unimplemented)
@@ -109,7 +110,7 @@ extension `Runner Tests`.Unit {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `The one-argument initializer installs the unimplemented runner`() async {
             await #expect(processExitsWith: .failure) {
                 await IO<Int>(capabilities: 0).runner.shutdown()

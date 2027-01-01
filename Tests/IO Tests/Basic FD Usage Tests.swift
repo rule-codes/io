@@ -1,4 +1,5 @@
 import IO_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 private enum BasicFD {}
@@ -73,7 +74,7 @@ private func fake(recorder: Recorder) -> IO<BasicFD.Capabilities> {
 
 extension BasicFD.Test.Integration {
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `Each capability call reaches its closure once, in the order the caller makes it`() async throws {
         let recorder = Recorder()
         let io = fake(recorder: recorder)
@@ -94,7 +95,7 @@ extension BasicFD.Test.Integration {
         )
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `A capability closure's typed error reaches the caller unchanged`() async {
         let caps = BasicFD.Capabilities(
             read: { _, _ throws(BasicFD.Error) in throw .wouldBlock },

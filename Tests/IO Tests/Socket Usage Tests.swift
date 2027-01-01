@@ -1,4 +1,5 @@
 import IO_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 private enum Socket {}
@@ -82,7 +83,7 @@ private func fake(recorder: Recorder) -> IO<Socket.Capabilities> {
 
 extension Socket.Test.Integration {
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `client-style socket sequence: connect, send, recv, close`() async throws {
         let recorder = Recorder()
         let io = fake(recorder: recorder)
@@ -104,7 +105,7 @@ extension Socket.Test.Integration {
         )
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `accept returns a fresh descriptor — no ready+raw_accept pattern`() async throws {
         let recorder = Recorder()
         let io = fake(recorder: recorder)

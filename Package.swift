@@ -39,6 +39,7 @@ let package = Package(
             dependencies: [
                 .target(name: "IO"),
                 .target(name: "IO Test Support"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/IO Tests"
         ),
